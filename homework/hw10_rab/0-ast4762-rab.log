@@ -1394,4 +1394,96 @@ Tested the apphot one last time, then transferred the code from the Jupyter note
 
 *****OUT: Sun Nov 8 15:48:00 EST 2026
 
+*****IN: Sun Nov 8 15:59:00 EST 2026
+
+I'm back, and let's get HW10 done:
+
+Problem 1: Did for P7, copied here for convenience to find: 
+Commands into shell to navigate to homework folder and create HW10 folder
+cd ast4762 
+cd homework
+mkdir hw10_rab 
+Opened Jupyter Notebook and created the coding assignment hw10_rab.ipynb to work in there, and saved it to the hw10_rab folder. While transfer to a .py file before turning it in. Created header at the top of the file for my name, assignment, and date. Imported previous HW and imported the libraries needed. Moved over files from HW9 using:
+Cp /Users/robynbaumann/ast4762/homework/hw9_rab/-filename- .
+Also created hw10_rab_support_functions.py for the functions.
+Files pushed to Github:
+git add .
+git commit -m "Started HW10"
+git push origin master
+
+Problem 2: (also there is no problem 2, it goes from 1 to 3? Labeling as 2 since it is the second part)
+Wrote dophot() in the support functions file, creating the docstring as well, summary is: 
+    """This function takes in a set of object frames and performs 
+    photometry on each of the objects in the frame, returning the 
+    photometry data in the form of a table."""
+Since the data has a lot more frames, chose to use size of the table to create loops.
+I created a copy of the photometry table to test out the function, and it seems to have worked! Had an error: IndexError: index 3 is out of bounds for axis 0 with size 3
+And realized it was because when I was passing the center's I was forgetting to index to the star and then the frame. The copy table printed to 4 sig figs: 
+[[[ 6.9800e+02  5.1200e+02  1.0056e+00  6.9862e+02 5.1238e+02  1.7952e+04  3.5873e+00]
+  [ 4.6400e+02  5.1800e+02  9.7460e-01  4.6437e+02 5.1741e+02  1.8280e+04 -1.3671e+01]
+  [ 2.2800e+02  5.2200e+02  1.1350e+00  2.2843e+02 5.2193e+02  1.7842e+04 -1.4280e+01]]
+
+ [[ 6.6800e+02  5.2000e+02  1.0463e+00  6.6788e+02 5.2022e+02  4.2916e+04  3.0762e+01]
+  [ 4.3400e+02  5.2600e+02  9.8219e-01  4.3357e+02 5.2530e+02  4.2912e+04 -2.4086e+00]
+  [ 1.9800e+02  5.3000e+02  1.1742e+00  1.9763e+02 5.2979e+02  4.4003e+04 -1.3514e+01]]
+
+ [[ 5.6800e+02  2.8300e+02  1.0770e+00  5.6825e+02 2.8330e+02  3.4097e+04  4.0422e+01]
+  [ 3.3400e+02  2.8900e+02  9.7702e-01  3.3395e+02 2.8836e+02  3.5003e+04  9.1315e+00]
+  [ 9.8000e+01  2.9300e+02  1.1088e+00  9.8071e+01 2.9289e+02  3.4333e+04 -2.5026e+01]]]
+The numbers for each star across the frames appears to be consistent. We also have a lot of counts for the star flux, and I went and double checked the sky value is the average sky, so it makes sense that it is a fairly low value. It is a little weird that some of the sky values are negative, but this data has been processed, and noise can present as both + and - values.
+Ran it on the actual photometry table and saved to ASCII File: hw10_rab_problem2_table.txt.
+Got this error:ValueError: Expected 1D or 2D array, got 3D array instead
+Went and googled: How to save a 3D numpy table to an ASCII file - opened Gemini
+It suggested I "flatten" the array, used the same process and noted in the code. Ended up making some changes, and looped through to write each star so it could be labeled as such in the final file. Looks pretty now!
+
+Problem 3:
+Transferred Jupyter notebook to a hw10_rab.py file
+(a) First connect to Cisco secure and do the 2-factor authentication. Then in the terminal:
+ssh ro235529@stokes.ist.ucf.edu and entering my passcode.
+ 
+(b) I made a file by typing in stokes:
+mkdir hw10_rab 
+
+(c) Then in my terminal I did:
+scp -r /Users/robynbaumann/ast4762/homework/hw10_rab/hw10_rab.py ro235529@stokes.ist.ucf.edu:~/hw10_rab 
+scp -r /Users/robynbaumann/ast4762/homework/hw10_rab/hw9_rab.py ro235529@stokes.ist.ucf.edu:~/hw10_rab 
+scp -r /Users/robynbaumann/ast4762/homework/hw10_rab/hw8_rab.py ro235529@stokes.ist.ucf.edu:~/hw10_rab 
+scp -r /Users/robynbaumann/ast4762/homework/hw10_rab/hw6_rab.py ro235529@stokes.ist.ucf.edu:~/hw10_rab 
+scp -r /Users/robynbaumann/ast4762/homework/hw10_rab/hw10_rab_support_functions.py ro235529@stokes.ist.ucf.edu:~/hw10_rab 
+scp -r /Users/robynbaumann/ast4762/homework/hw10_rab/hw9_rab_support_functions.py ro235529@stokes.ist.ucf.edu:~/hw10_rab 
+scp -r /Users/robynbaumann/ast4762/homework/hw10_rab/hw8_rab_support_functions.py ro235529@stokes.ist.ucf.edu:~/hw10_rab 
+scp -r /Users/robynbaumann/ast4762/homework/hw10_rab/gaussian.py ro235529@stokes.ist.ucf.edu:~/hw10_rab 
+I then opened the dir with cd hw10_rab in stokes
+
+(d) in stokes:
+module load anaconda
+conda activate ast4762
+python3 hw10_rab.py
+It had a very long delay... But it seems to have run! The table file appear and everything in stokes. 
+I did run it on my local computer too and everything seems to be working correctly.
+
+(e) committed to GitHub again with 
+git add .
+git commit -m "HW10 Update"
+git push origin master
+
+(f) took a screenshot of the GitHub history with control shift 4, and named it:
+hw10_rab_problem3_image1.png
+Copied it to all appropriate folders
+
+(g) updated stokes:
+scp -r /Users/robynbaumann/ast4762/homework/hw10_rab/hw10_rab_problem3_image1.png ro235529@stokes.ist.ucf.edu:~/hw10_rab 
+
+(h) a. Terminal commands: cp 0-ast4762-rab.log ./homework/hw10_rab 
+	scp -r /Users/robynbaumann/ast4762/homework/hw10_rab/0-ast4762-rab.log ro235529@stokes.ist.ucf.edu:~/hw10_rab to update the whole stokes file
+   b. In stokes I will use: tar zcf hw10_rab.tar.gz hw10_rab
+   c. Use scp ro235529@stokes.ist.ucf.edu:~hw10_rab.tar.gz /Users/robynbaumann/ast4762/homework/handin
+   d. Then open web courses, "Select file" and navigate to the handing folder in finder and select the tar file and hit submit.
+
+(i-j) going to do that rn :)
+
+*****OUT: Sun Nov 8 17:50 EST 2026
+
+
+
 

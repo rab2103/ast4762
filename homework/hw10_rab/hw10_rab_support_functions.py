@@ -13,7 +13,7 @@ It contains the functions:
 # import necessary libraries
 import os # standard library imports first
 import numpy as np
-import matplotlib.pyplot as plt  # NOTE: pyplot, *not* pylab!
+import matplotlib.pyplot as plt 
 import astropy.io.fits as fits
 from hw9_rab_support_functions import disk
 
@@ -91,7 +91,7 @@ def apphot(obj, bad_mask, aper_r, inner_r, outer_r, center):
         mask = np.full(data.shape, True)
     new_cent = np.array(data.shape) / 2
 
-    # create disks for aperature and annulus masks
+    # create disks for aperature and annulus masks 
     aper    =  disk(aper_r,  new_cent, data.shape) & mask
     annulus = (disk(outer_r, new_cent, data.shape) \
              ^ disk(inner_r, new_cent, data.shape)) & mask
@@ -150,7 +150,7 @@ def dophot(table, data, bad_mask, a_r, in_r, out_r):
         
     Returns
     -------
-    table: 3D array
+    new_table: 3D array
         this is the 3D array representing the different stars and
         the information of the star with the photometry information 
         now added into the star and sky columns. It has the following
@@ -174,11 +174,14 @@ def dophot(table, data, bad_mask, a_r, in_r, out_r):
     nstars, nframes, nparams = table.shape
     yguess, xguess, width, cy, cx, star, sky = 0, 1, 2, 3, 4, 5, 6
 
+    #make copy of table fixed 11/9/26
+    new_table = table.copy()
+
     # loop through each object
     for i in range(nstars):
         for j in range(nframes):
             info = apphot(data[j], None, a_r, in_r, out_r, (table[i,j,cy], table[i,j,cx]))
-            table[i, j, star] = info[0]
-            table[i, j, sky]  = info[1] 
+            new_table[i, j, star] = info[0]
+            new_table[i, j, sky]  = info[1] 
 
-    return table
+    return new_table

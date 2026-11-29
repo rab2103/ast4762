@@ -61,7 +61,7 @@ f = open("hw10_rab_problem2_table.txt", "w")
 for i in range(nstars):
     f.write(f'# --- Star {i+1} ---\n')
     data_print = photometry[i]
-    np.savetxt(f, data_print, header=head_txt, fmt='%8.3f')
+    np.savetxt(f, data_print, header=head_txt, fmt='%9.3f')
     f.write('\n')
 
 f.close()

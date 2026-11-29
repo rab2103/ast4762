@@ -66,7 +66,7 @@ def sigrej(data, rej_req, mask=[True,True]):
 
         #calculate standard deviation and mean
         st_dev = np.std(clipped)
-        mean    = np.mean(clipped)
+        mean   = np.mean(clipped)
 
         # edit mask to find the bad values
         new_mask[np.where( np.abs(data - mean) >= rej_req[i] * st_dev )] = False
