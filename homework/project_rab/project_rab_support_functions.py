@@ -89,8 +89,8 @@ def read_data(data_dir, set_start, set_end):
 
     #create indices for each header
     frame_num, obs_time, med_val, cy, cx, width = 0, 1, 2, 3, 4, 5 
-    flux, avg_sky, nbadpix = 6, 7, 8
-    nparams = 9
+    flux, normflux, avg_sky, nbadpix = 6, 7, 8, 9
+    nparams = 10
     
     # create array to hold all the data and header
     data = np.zeros( (nobj*nframe, ny, nx), dtype = np.float64 )

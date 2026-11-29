@@ -1629,3 +1629,17 @@ git add .
 git commit -m "Project Update"
 git push origin master
 
+Problem 17: 
+My data honestly did not have much of a ramp before, but still did this step. I used poly fit to find the parabola coefficients. Printed the graph and I guess it looks a little bit better than before.
+
+Problem 18:
+It recommends picking 100 frames right outside of transit, going to do the 100 frames after the transit with buffer of 50 frames just to be sure since the transit frames were estimates. Plotted to make sure it was flat, seemed to all be within ~ 0.01 so looks good to use. Got an SNR of 189.6096545449967 which is really good!
+
+Going to take a break for dinner, will be back.
+Save to GitHub:
+git add .
+git commit -m "Project Update"
+git push origin master
+
+*****OUT: Sun Nov 29 17:15:00 EST 2026
+
