@@ -197,7 +197,7 @@ def sigrej(data, rej_req, mask=None, axis=1):
 
         #calculate standard deviation and mean
         med = np.nanmedian(clipped, axis=axis, keepdims=True)
-        st_dev = np.nanstd(clipped, axis=axis, keepdims=True)
+        st_dev = np.sqrt(np.nanmean((clipped - med)**2, axis=axis, keepdims=True))
 
         # edit mask to find the bad values
         new_mask[np.where(np.abs(data - med)>= rej_req[i] * st_dev)] = False
@@ -323,7 +323,7 @@ def apphot(obj, bad_mask, aper_r, inner_r, outer_r, center):
     avg_sky = sky / nsky
 
     # subtract this value from each pixel in the sub-image
-    data -= avg_sky
+    data[mask] -= avg_sky
     
     # calc stellar flux from aper mask
     flux = np.sum(data[aper])
